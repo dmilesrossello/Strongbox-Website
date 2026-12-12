@@ -5,7 +5,8 @@
 - Astro static site with plain CSS.
 - Spanish and English homepages live at `/es/` and `/en/`; the base-path root redirects to Spanish.
 - GitHub is the source of truth. A local preview runs with `npm run dev`.
-- The repository is configured for `https://dmilesrossello.github.io/Strongbox-Website/`, but no deployment workflow or Pages settings are enabled. Production publishing needs owner approval.
+- Hosted on GitHub Pages at `https://dmilesrossello.github.io/Strongbox-Website/`. `.github/workflows/deploy-pages.yml` checks, builds and deploys `dist/` on each push to `main` (Daniel merges, so merging is the publish step). Pages source must be set to "GitHub Actions" in repository settings.
+- Rollback: revert the commit on `main`, or re-run an earlier successful deploy run.
 - There is no backend, CMS, analytics, or locally hosted contact form.
 
 ## Folder layout
@@ -45,3 +46,4 @@ Scroll reveals, the decorative progress line, and the bird's-eye illustration of
 | 2026-12-12 | Use DM Sans for large text and headings to avoid the stretched look reported by the owner. | The owner requested a sleeker, less condensed typography treatment. | The Brand Kit's Barlow Condensed headings remain available as a future option if the owner prefers them. |
 | 2026-12-12 | Use a lazy Instagram profile embed instead of downloading videos. | The owner requested embeds from the official profile; Instagram controls playback and content updates. | Self-hosting videos would copy media files and require selecting approved downloads. |
 | 2026-12-12 | Configure the GitHub Pages base path but do not enable deployment. | GitHub remains the code source; production publishing and settings need explicit owner approval. | Automatic deployment from `main` could publish without owner approval. |
+| 2026-12-12 | Deploy to GitHub Pages with the official Actions workflow on push to `main`. | Daniel asked to open the site from a GitHub link; only he merges to `main`, so each deploy follows his approval. | Netlify/Vercel would add an account and secrets; a `gh-pages` branch adds a second source of truth. |
