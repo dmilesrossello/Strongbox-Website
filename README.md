@@ -13,4 +13,8 @@ Run `npm run check` and `npm run build` before opening a pull request. With the 
 
 ## Publishing
 
-This repository is configured for a future GitHub Pages URL. A deployment workflow and Pages settings are not enabled here; production publishing needs the owner's approval. The page uses the supplied SB logo and DM Sans files, current public membership/contact information, and a lazy-loaded Instagram profile embed.
+The live site is at https://dmilesrossello.github.io/Strongbox-Website/ (Spanish at `/es/`, English at `/en/`).
+
+`.github/workflows/deploy-pages.yml` runs `npm test` and `npm run build`, then deploys `dist/` to GitHub Pages on every push to `main`. It can also be started from the Actions tab ("Deploy to GitHub Pages" → Run workflow). One-time setup: in Settings → Pages, set Source to "GitHub Actions".
+
+To roll back, revert the bad commit on `main` (or re-run the workflow from an earlier successful run). The page uses the supplied SB logo and DM Sans files, current public membership/contact information, and a lazy-loaded Instagram profile embed.
