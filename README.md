@@ -1,16 +1,16 @@
 # Strongbox Website
 
-GitHub is the shared source for website development. ChatGPT Sites hosts the private preview. Follow the [shared agent guide](https://github.com/dmilesrossello/Strongbox-Agents/blob/main/AGENTS.md) for branch ownership, reviews, and handoffs.
+Bilingual website for SB Hybrid Performance in Mallorca. GitHub is the shared source for website development. Follow the [shared agent guide](https://github.com/dmilesrossello/Strongbox-Agents/blob/main/AGENTS.md) for branch ownership, reviews, and handoffs.
 
-## First work split
+## Local development
 
-| Owner | Work | Branch |
-| --- | --- | --- |
-| Codex | Build the responsive Spanish and English landing page and manage the Sites preview. Own the application and hosting files. | `codex/site-foundation` |
-| Claude | Prepare the Spanish and English visitor copy and flag missing timetable, contact, and photo details. Keep changes in `docs/content.md`. | `claude/launch-content` |
+```sh
+npm install
+npm run dev
+```
 
-Open separate PRs against `main`. In each PR, record what changed, what was verified, and what the other assistant should do next. Codex will integrate the reviewed copy into the landing page and record the GitHub revision used for the Sites deployment.
+Run `npm run check` and `npm run build` before opening a pull request. With the GitHub Pages base path, the local homepages are at `/Strongbox-Website/es/` and `/Strongbox-Website/en/`.
 
-## Launch brief
+## Publishing
 
-Build a bilingual landing page for SB Hybrid Performance in Mallorca. Keep **BUILD DIFFERENT** in both languages. Introduce strength and endurance training, and give new visitors a clear route to the timetable and first-visit contact when those details are confirmed. Confirm the public name, logo, photography permissions, and live links before public launch. Store private brand materials outside this public repository.
+This repository is configured for a future GitHub Pages URL. A deployment workflow and Pages settings are not enabled here; production publishing needs the owner's approval. The page uses the supplied SB logo and DM Sans files, current public membership/contact information, and a lazy-loaded Instagram profile embed.
