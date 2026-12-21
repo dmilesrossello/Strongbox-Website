@@ -401,9 +401,7 @@ h2 {
   align-items: center;
   gap: var(--space-6);
   padding: var(--space-7) max(1.5rem, calc((100vw - 76rem) / 2));
-  background:
-    radial-gradient(ellipse at 85% 50%, rgb(216 197 174 / 38%), transparent 28rem),
-    var(--color-white);
+  background: var(--color-white);
 }
 
 .scene-number {
@@ -468,27 +466,18 @@ h2 {
 }
 
 .lane-traveller__facing {
-  transform: scale(1.4);
-  transform-box: fill-box;
-  transform-origin: center;
+  /* Turn around the centre of one 90 x 328 sprite frame (sledFrame in HomePage.astro). */
+  transform-box: view-box;
+  transform-origin: 45px 164px;
   transition: transform 220ms ease;
 }
 
 .box-scene.is-reversed .lane-traveller__facing {
-  transform: rotate(180deg) scale(1.4);
+  transform: rotate(180deg);
 }
 
-.runner-leg {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-}
-
-.runner-leg--one {
-  transform: rotate(var(--stride, 0deg));
-}
-
-.runner-leg--two {
-  transform: rotate(calc(var(--stride, 0deg) * -1));
+.sled-sprite {
+  overflow: hidden;
 }
 
 .coach-scene {

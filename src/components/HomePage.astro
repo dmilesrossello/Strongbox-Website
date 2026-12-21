@@ -17,6 +17,8 @@ const instagramUrl = "https://www.instagram.com/strongbox.mallorca/";
 const instagramEmbedUrl = "https://www.instagram.com/strongbox.mallorca/embed/";
 const phoneUrl = "tel:+34677429264";
 const legalBaseUrl = "https://strongbox.wodbuster.com/htsh/";
+// Sled push sprite sheet: 25 top-down frames side by side, each 157 x 572 px.
+const sledFrame = { count: 25, pixelWidth: 157, pixelHeight: 572, width: 90, height: 328 };
 ---
 
 <SiteLayout lang={lang} title={copy.pageTitle} description={copy.hero.description}>
@@ -88,7 +90,13 @@ const legalBaseUrl = "https://strongbox.wodbuster.com/htsh/";
       <span class="hero__index" aria-hidden="true">01 / 08</span>
     </section>
 
-    <section class="box-scene" id="el-box" aria-labelledby="box-title">
+    <section
+      class="box-scene"
+      id="el-box"
+      aria-labelledby="box-title"
+      data-sled-frames={sledFrame.count}
+      data-sled-frame-width={sledFrame.pixelWidth}
+    >
       <div class="scene-number" aria-hidden="true">01</div>
       <div class="box-scene__copy" data-reveal>
         <p class="eyebrow">{copy.box.eyebrow}</p>
@@ -101,107 +109,35 @@ const legalBaseUrl = "https://strongbox.wodbuster.com/htsh/";
         aria-hidden="true"
         focusable="false"
       >
-        <text class="lane-label" x="160" y="38" text-anchor="middle">SLED LANE 01</text>
-        <path class="lane-guide" d="M50 58V850M270 58V850" />
-        <path class="lane-center" d="M160 65V840" />
-        <g transform="translate(160 255)">
-          <g class="lane-traveller" data-lane="1">
-            <g class="lane-traveller__facing">
-              <circle cx="0" cy="44" r="8" fill="currentColor" />
-              <path
-                d="M-9 12C-18 17-17 29-12 34L0 40 12 34C17 29 18 17 9 12L4 22H-4Z"
-                fill="currentColor"
-              />
-              <path d="M0 18V32" fill="none" stroke="var(--color-sand)" stroke-width="2" />
-              <path
-                d="M-11 29-20 43-15 61M11 29 20 43 15 61"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="4"
-              />
-              <path
-                class="runner-leg runner-leg--one"
-                d="M-7 17-18 4-28-13"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="5"
-              />
-              <path
-                class="runner-leg runner-leg--two"
-                d="M7 17 16 3 22-14"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="5"
-              />
-              <path
-                d="M-15 62V107M15 62V107M-20 62H20M-20 107H20"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2.5"
-              />
-              <rect x="-12" y="73" width="24" height="27" rx="3" fill="currentColor" />
+        {[
+          { label: "SLED LANE 01", center: 160, guides: "M50 58V850M270 58V850" },
+          { label: "SLED LANE 02", center: 400, guides: "M290 58V850M510 58V850" },
+        ].map((lane, index) => (
+          <>
+            <text class="lane-label" x={lane.center} y="38" text-anchor="middle">{lane.label}</text>
+            <path class="lane-guide" d={lane.guides} />
+            <path class="lane-center" d={`M${lane.center} 65V840`} />
+            <g transform={`translate(${lane.center - sledFrame.width / 2} 72)`}>
+              <g class="lane-traveller" data-lane={index + 1}>
+                <g class="lane-traveller__facing">
+                  <svg
+                    class="sled-sprite"
+                    width={sledFrame.width}
+                    height={sledFrame.height}
+                    viewBox={`0 0 ${sledFrame.pixelWidth} ${sledFrame.pixelHeight}`}
+                  >
+                    <image
+                      class="sled-sprite__sheet"
+                      href={`${base}/illustrations/sled-push-sprite.png`}
+                      width={sledFrame.pixelWidth * sledFrame.count}
+                      height={sledFrame.pixelHeight}
+                    />
+                  </svg>
+                </g>
+              </g>
             </g>
-          </g>
-        </g>
-
-        <text class="lane-label" x="400" y="38" text-anchor="middle">SLED LANE 02</text>
-        <path class="lane-guide" d="M290 58V850M510 58V850" />
-        <path class="lane-center" d="M400 65V840" />
-        <g transform="translate(400 255)">
-          <g class="lane-traveller" data-lane="2">
-            <g class="lane-traveller__facing">
-              <circle cx="0" cy="44" r="8" fill="currentColor" />
-              <path
-                d="M-9 12C-18 17-17 29-12 34L0 40 12 34C17 29 18 17 9 12L4 22H-4Z"
-                fill="currentColor"
-              />
-              <path d="M0 18V32" fill="none" stroke="var(--color-sand)" stroke-width="2" />
-              <path
-                d="M-11 29-20 43-15 61M11 29 20 43 15 61"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="4"
-              />
-              <path
-                class="runner-leg runner-leg--one"
-                d="M-7 17-18 4-28-13"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="5"
-              />
-              <path
-                class="runner-leg runner-leg--two"
-                d="M7 17 16 3 22-14"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="5"
-              />
-              <path
-                d="M-15 62V107M15 62V107M-20 62H20M-20 107H20"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2.5"
-              />
-              <rect x="-12" y="73" width="24" height="27" rx="3" fill="currentColor" />
-            </g>
-          </g>
-        </g>
+          </>
+        ))}
       </svg>
     </section>
 
@@ -363,6 +299,7 @@ const legalBaseUrl = "https://strongbox.wodbuster.com/htsh/";
   const sledScene = document.querySelector<HTMLElement>(".box-scene");
   const sledTrack = sledScene?.querySelector<SVGSVGElement>(".box-scene__lanes");
   const sledAthletes = sledScene?.querySelectorAll<SVGGElement>(".lane-traveller");
+  const sledSheets = sledScene?.querySelectorAll<SVGImageElement>(".sled-sprite__sheet");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!reducedMotion && "IntersectionObserver" in window) {
@@ -393,19 +330,24 @@ const legalBaseUrl = "https://strongbox.wodbuster.com/htsh/";
         if (sledScene && sledTrack && sledAthletes) {
           const sceneRect = sledScene.getBoundingClientRect();
           const sceneProgress = Math.min(1, Math.max(0, -sceneRect.top / sceneRect.height));
-          const travel = sceneProgress * 28;
+          const travel = sceneProgress * 48;
           const isReversed = scrollY < lastScrollY;
 
           if (scrollY !== lastScrollY && sceneRect.bottom > 0 && sceneRect.top < window.innerHeight) {
             sledScene.classList.toggle("is-reversed", isReversed);
           }
 
-          sledAthletes.forEach((athlete, index) => {
+          const frameCount = Number(sledScene.dataset.sledFrames) || 1;
+          const frameWidth = Number(sledScene.dataset.sledFrameWidth) || 0;
+          const step = Math.floor(scrollY / 14);
+
+          sledAthletes.forEach((athlete) => {
             athlete.style.setProperty("--travel", `${travel}%`);
-            athlete.style.setProperty(
-              "--stride",
-              `${Math.sin(scrollY * 0.045 + index * Math.PI) * 16}deg`,
-            );
+          });
+          sledSheets?.forEach((sheet, index) => {
+            // Offset lane 02 by half a stride so the athletes don't move in lockstep.
+            const spriteFrame = (step + index * Math.floor(frameCount / 2)) % frameCount;
+            sheet.setAttribute("x", String(-spriteFrame * frameWidth));
           });
         }
 

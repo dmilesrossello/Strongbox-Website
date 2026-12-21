@@ -25,7 +25,7 @@
 
 Each localized Astro page passes its language and content to a shared homepage component. Language switches map between matching homepages; each page emits `es`, `en`, and `x-default` alternate links. The page includes the publicly displayed memberships, activities, phone, and address from the current Strongbox website. Booking, timetable, member-area, and legal links continue to the existing WodBuster site.
 
-Scroll reveals, the decorative progress line, and the bird's-eye illustration of two vertical sled lanes use a small local script. The lane position and stride follow page scroll and reverse on upward scrolling; the illustration stays static when JavaScript is unavailable or reduced motion is requested.
+Scroll reveals, the decorative progress line, and the bird's-eye illustration of two vertical sled lanes use a small local script. The athletes are a top-down sled-push sprite sheet (`public/illustrations/sled-push-sprite.png`, 25 frames made from the owner's GIF, rotated to run down the lanes, white background removed). The lane position and sprite frame follow page scroll and reverse on upward scrolling; the illustration stays static when JavaScript is unavailable or reduced motion is requested.
 
 ## External services and environment
 
